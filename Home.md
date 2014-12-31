@@ -25,10 +25,47 @@ Five individual plug-ins are provided by the general _Ontrack plug-in_.
 
 ### Creating a build
 
+Add _Ontrack: Build creation_ in the _Post build actions_ in order to create a build for an existing branch.
+
+Parameters are the project name, the branch name and the name of the build to create. Each parameter can use `${VAR}` notations in order to get the value for a `VAR` environment variable or parameter.
+
 ### Promoting a build
+
+Add _Ontrack: Promoted run creation_ in the _Post build actions_ in order to promote an existing build.
+
+Parameters are the project name, the branch name, the name of the build to promote and the name of the promotion level. Each parameter can use `${VAR}` notations in order to get the value for a `VAR` environment variable or parameter.
 
 ### Validating a build
 
+Add _Ontrack: Validation run creation_ in the _Post build actions_ in order to create a validation run for an existing build.
+
+Parameters are the project name, the branch name, the name of the build to validate and the name of the validation stamp. Each parameter can use `${VAR}` notations in order to get the value for a `VAR` environment variable or parameter.
+
+The status of the validation run depends on the Jenkins's build current result:
+
+Jenkins | Ontrack
+--------|--------
+SUCCESS | PASSED
+UNSTABLE | WARNING
+ABORTED | INTERRUPTED
+_Other_ | FAILED
+
 ### DSL step
 
+Add _Ontrack: DSL_ in the _Build steps_ in order to run the Ontrack DSL in the build steps. The build will fail or succeed according to the result of the DSL.
+
+See below for details about using the DSL.
+
 ### DSL notifier
+
+Add _Ontrack: DSL_ in the _Post build actions_ in order to run the Ontrack DSL in the post build actions.
+
+See below for details about using the DSL.
+
+## DSL
+
+## Implementation notes
+
+All the plug-in actions rely themselves on the DSL language. Only the most basic and common actions (build creation, promotion, validation) have been extracted as separate actions.
+
+Everything else should be encoded using the DSL step or action.
