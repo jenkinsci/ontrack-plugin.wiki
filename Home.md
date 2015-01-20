@@ -62,6 +62,29 @@ Add _Ontrack: DSL_ in the _Post build actions_ in order to run the Ontrack DSL i
 
 See below for details about using the DSL.
 
+### Parameter
+
+The DSL can be used to allow the computation of a parameter for the
+running build.
+
+Select _Ontrack: Single Parameter_ in the list of parameters.
+
+Enter a DSL which returns one object and extracts a property of this
+object using the _Value property_ field. The resulting string will
+be used as the value for the parameter.
+
+### Parameter choice
+
+The DSL can be used to allow the selection among a list of values
+computed by the DSL.
+
+Select _Ontrack: Parameter Choice_ in the list of parameters.
+
+Enter a DSL which returns a list of objects (a single object would
+   be converted into a singleton list) and extracts a property of
+   each item using the _Value property_ field. The resulting list of
+   strings is then used for the selection.
+
 ## DSL
 
 The [Ontrack DSL](https://github.com/nemerosa/ontrack/wiki/DSL) allows you to pilot Ontrack using a simple script language.
