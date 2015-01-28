@@ -11,8 +11,6 @@ It allows to run the following actions:
 
 You can install the _Ontrack Jenkins plug-in_ on any Jenkins version starting from 1.580.
 
-> The Jenkins application must run on a **JDK8** - as of today, the plug-in wouldn't even start on a JDK7 or older.
-
 ## Usage
 
 To configure the build, go in _Manage Jenkins > Configure System_ and enter the following data in the _Ontrack configuration_ section:
