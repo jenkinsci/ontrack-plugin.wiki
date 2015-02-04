@@ -6,6 +6,7 @@ It allows to run the following actions:
 * promoting an existing build
 * validating an existing build according to the result of the build
 * execute any arbitrary [DSL](https://github.com/nemerosa/ontrack/wiki/DSL)
+* evaluating a [condition](https://wiki.jenkins-ci.org/display/JENKINS/Run+Condition+Plugin) based on a DSL evaluation
 
 ## Setup
 
@@ -84,6 +85,18 @@ Enter a DSL which returns a list of objects (a single object would
    be converted into a singleton list) and extracts a property of
    each item using the _Value property_ field. The resulting list of
    strings is then used for the selection.
+
+### Run condition
+
+The Ontrack Jenkins plug-in provides a [Run Condition](https://wiki.jenkins-ci.org/display/JENKINS/Run+Condition+Plugin) which evaluates the result of the DSL into a `boolean`.
+
+The DSL configuration is the same than above.
+
+The result of the DSL execution is evaluated according to the following rules:
+
+* if a `String` different than '' (_blank_), evaluates to `false`
+* if a `Boolean`, uses its value
+* in any other case, evaluates to `true`
 
 ## DSL
 
