@@ -1,3 +1,7 @@
+## 3.8.3
+
+* #63 - Upgrade to Ontrack DSL 3.43.1 (for auto promotions based on other promotions)
+
 ## 3.7.0
 
 * #59 - Upgrade to Ontrack DSL 3.39.4 (for promotion checks definitions)
